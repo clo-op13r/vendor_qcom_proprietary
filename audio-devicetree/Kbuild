@@ -14,8 +14,7 @@ dtbo-y += kalama-audio.dtbo \
 endif
 
 ifeq ($(CONFIG_ARCH_PINEAPPLE), y)
-dtbo-y += pineapple-audio.dtbo \
-                  cliffs-audio.dtbo \
+dtbo-y += pineapple-audio.dtbo
 #                 pineapple-audio-cdp.dtbo \
 #                 pineapple-audio-wsa883x-cdp.dtbo \
 #                 pineapple-audio-cdp-nfc.dtbo \
