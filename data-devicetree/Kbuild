@@ -15,7 +15,7 @@ dtbo-y += holi-ipa.dtbo
 endif
 
 ifeq ($(CONFIG_ARCH_CLIFFS),y)
-dtbo-y += cliffs-ipa.dtbo
+dtbo-$(CONFIG_ARCH_CLIFFS) += cliffs-ipa.dtbo
 endif
 
 ifeq ($(CONFIG_ARCH_PITTI),y)

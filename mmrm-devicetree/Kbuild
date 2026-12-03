@@ -6,9 +6,9 @@ dtbo-y += pineapple/pineapple-mmrm-test-v2.dtbo
 endif
 
 ifeq ($(CONFIG_ARCH_CLIFFS), y)
-dtbo-y += cliffs/cliffs-mmrm.dtbo
-dtbo-y += cliffs/cliffs-mmrm-test.dtbo
-dtbo-y += cliffs/cliffs-mmrm-test-v2.dtbo
+dtbo-$(CONFIG_ARCH_CLIFFS) += cliffs/cliffs-mmrm.dtbo
+dtbo-$(CONFIG_ARCH_CLIFFS) += cliffs/cliffs-mmrm-test.dtbo
+dtbo-$(CONFIG_ARCH_CLIFFS) += cliffs/cliffs-mmrm-test-v2.dtbo
 endif
 
 ifeq ($(CONFIG_ARCH_KALAMA), y)

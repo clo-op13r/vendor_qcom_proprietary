@@ -14,7 +14,7 @@ dtbo-y += pineapple-vidc-v2.dtbo
 endif
 
 ifeq ($(CONFIG_ARCH_CLIFFS), y)
-dtbo-y += cliffs-vidc.dtbo
+dtbo-$(CONFIG_ARCH_CLIFFS) += cliffs-vidc.dtbo
 endif
 
 ifeq ($(CONFIG_ARCH_VOLCANO), y)

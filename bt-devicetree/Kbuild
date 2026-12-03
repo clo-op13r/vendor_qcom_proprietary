@@ -33,8 +33,8 @@ dtbo-y += holi-pm6125-bt.dtbo
 endif
 
 ifeq ($(CONFIG_ARCH_CLIFFS), y)
-dtbo-y += cliffs-kiwi-bt.dtbo
-dtbo-y += cliffs-qca6750-bt.dtbo
+dtbo-$(CONFIG_ARCH_CLIFFS) += cliffs-kiwi-bt.dtbo
+dtbo-$(CONFIG_ARCH_CLIFFS) += cliffs-qca6750-bt.dtbo
 endif
 
 ifeq ($(CONFIG_ARCH_PITTI), y)
