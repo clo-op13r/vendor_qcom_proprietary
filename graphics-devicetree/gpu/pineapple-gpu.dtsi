@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ */
 
 #define MHZ_TO_KBPS(mhz, w) ((mhz * 1000000 * w) / (1024))
 
@@ -49,6 +53,8 @@
 	qcom,gpu-model = "Adreno750";
 
 	qcom,chipid = <0x43051400>;
+
+	qcom,no-nap;
 
 	qcom,min-access-length = <32>;
 

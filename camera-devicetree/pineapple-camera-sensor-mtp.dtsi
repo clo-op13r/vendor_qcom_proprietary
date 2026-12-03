@@ -1,3 +1,8 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ */
+
 #include <dt-bindings/msm-camera.h>
 &soc {
 	led_flash_triple_rear_wide: qcom,camera-flash1 {
@@ -66,8 +71,8 @@
 		cam_clk-supply = <&cam_cc_titan_top_gdsc>;
 		regulator-names = "cam_vio","cam_vaf", "cam_clk";
 		rgltr-cntrl-support;
-		rgltr-min-voltage = <2960000 2960000 0>;
-		rgltr-max-voltage = <2960000 2960000 0>;
+		rgltr-min-voltage = <1800000 2960000 0>;
+		rgltr-max-voltage = <1800000 2960000 0>;
 		rgltr-load-current = <4000 119000 0>;
 		status = "ok";
 	};
@@ -84,8 +89,8 @@
 		regulator-names = "cam_vio", "cam_vdig",
 			"cam_clk", "cam_vana", "cam_v_custom1", "cam_v_custom2";
 		rgltr-cntrl-support;
-		rgltr-min-voltage = <2960000 1200000 0 2800000 3304000 3600000>;
-		rgltr-max-voltage = <2960000 1352000 0 2800000 3304000 3600000>;
+		rgltr-min-voltage = <1800000 1200000 0 2800000 3304000 3600000>;
+		rgltr-max-voltage = <1800000 1352000 0 2800000 3304000 3600000>;
 		rgltr-load-current = <155000 680000 0 50000 30000 2500000>;
 		gpio-no-mux = <0>;
 		pinctrl-names = "cam_default", "cam_suspend";
@@ -105,6 +110,7 @@
 		clock-names = "cam_clk";
 		clock-cntl-level = "nominal";
 		clock-rates = <24000000>;
+		vmrm-resource-ids = <32 32>;
 		status = "ok";
 	};
 
@@ -120,8 +126,8 @@
 		regulator-names = "cam_vio", "cam_vdig", "cam_clk", "cam_vana",
 			"cam_vaf", "cam_v_custom1";
 		rgltr-cntrl-support;
-		rgltr-min-voltage = <2960000 1104000 0 1800000 2960000 3304000>;
-		rgltr-max-voltage = <2960000 1104000 0 1800000 2960000 3304000>;
+		rgltr-min-voltage = <1800000 1104000 0 2800000 2960000 1800000>;
+		rgltr-max-voltage = <1800000 1104000 0 2800000 2960000 1800000>;
 		rgltr-load-current = <4000 913000 0 91400 119000 63100>;
 		gpio-no-mux = <0>;
 		pinctrl-names = "cam_default", "cam_suspend";
@@ -141,6 +147,7 @@
 		clock-names = "cam_clk";
 		clock-cntl-level = "nominal";
 		clock-rates = <24000000>;
+		vmrm-resource-ids = <33 33>;
 		status = "ok";
 	};
 
@@ -161,8 +168,8 @@
 		regulator-names = "cam_vio", "cam_vdig",
 			"cam_clk", "cam_vana", "cam_v_custom1", "cam_v_custom2";
 		rgltr-cntrl-support;
-		rgltr-min-voltage = <2960000 1200000 0 2800000 3304000 3600000>;
-		rgltr-max-voltage = <2960000 1352000 0 2800000 3304000 3600000>;
+		rgltr-min-voltage = <1800000 1200000 0 2800000 3304000 3600000>;
+		rgltr-max-voltage = <1800000 1352000 0 2800000 3304000 3600000>;
 		rgltr-load-current = <155000 680000 0 50000 30000 2500000>;
 		gpio-no-mux = <0>;
 		pinctrl-names = "cam_default", "cam_suspend";
@@ -182,6 +189,7 @@
 		clock-names = "cam_clk";
 		clock-cntl-level = "nominal";
 		clock-rates = <24000000>;
+		vmrm-resource-ids = <34 34>;
 		status = "ok";
 	};
 
@@ -205,8 +213,8 @@
 		regulator-names = "cam_vio", "cam_vdig", "cam_clk", "cam_vana",
 			"cam_vaf", "cam_v_custom1";
 		rgltr-cntrl-support;
-		rgltr-min-voltage = <2960000 1104000 0 1800000 2960000 3304000>;
-		rgltr-max-voltage = <2960000 1104000 0 1800000 2960000 3304000>;
+		rgltr-min-voltage = <1800000 1104000 0 2800000 2960000 1800000>;
+		rgltr-max-voltage = <1800000 1104000 0 2800000 2960000 1800000>;
 		rgltr-load-current = <4000 913000 0 91400 119000 63100>;
 		gpio-no-mux = <0>;
 		pinctrl-names = "cam_default", "cam_suspend";
@@ -226,6 +234,7 @@
 		clock-names = "cam_clk";
 		clock-cntl-level = "nominal";
 		clock-rates = <24000000>;
+		vmrm-resource-ids = <35 35>;
 		status = "ok";
 	};
 
@@ -256,8 +265,8 @@
 		regulator-names = "cam_vio", "cam_vdig", "cam_clk",
 			"cam_vana", "cam_vaf";
 		rgltr-cntrl-support;
-		rgltr-min-voltage = <2960000 1056000 0 2800000 2960000>;
-		rgltr-max-voltage = <2960000 1056000 0 2800000 2960000>;
+		rgltr-min-voltage = <1800000 1056000 0 2800000 2960000>;
+		rgltr-max-voltage = <1800000 1056000 0 2800000 2960000>;
 		rgltr-load-current = <4000 260700 0 67700 103000>;
 		gpio-no-mux = <0>;
 		pinctrl-names = "cam_default", "cam_suspend";
@@ -277,6 +286,7 @@
 		clock-names = "cam_clk";
 		clock-cntl-level = "nominal";
 		clock-rates = <24000000>;
+		vmrm-resource-ids = <36 36>;
 		status = "ok";
 	};
 
@@ -298,8 +308,8 @@
 		regulator-names = "cam_vio", "cam_vdig", "cam_clk",
 			"cam_vana", "cam_vaf";
 		rgltr-cntrl-support;
-		rgltr-min-voltage = <2960000 1056000 0 2800000 2960000>;
-		rgltr-max-voltage = <2960000 1056000 0 2800000 2960000>;
+		rgltr-min-voltage = <1800000 1056000 0 2800000 2960000>;
+		rgltr-max-voltage = <1800000 1056000 0 2800000 2960000>;
 		rgltr-load-current = <4000 260700 0 67700 103000>;
 		gpio-no-mux = <0>;
 		pinctrl-names = "cam_default", "cam_suspend";
@@ -319,6 +329,7 @@
 		clock-names = "cam_clk";
 		clock-cntl-level = "nominal";
 		clock-rates = <24000000>;
+		vmrm-resource-ids = <37 37>;
 		status = "ok";
 	};
 
@@ -337,8 +348,8 @@
 		regulator-names = "cam_vio", "cam_vdig", "cam_clk", "cam_vana", "cam_v_custom1",
 			"cam_v_custom2";
 		rgltr-cntrl-support;
-		rgltr-min-voltage = <2960000 1200000 0 2800000 3304000 3600000>;
-		rgltr-max-voltage = <2960000 1352000 0 2800000 3304000 3600000>;
+		rgltr-min-voltage = <1800000 1200000 0 2800000 3304000 3600000>;
+		rgltr-max-voltage = <1800000 1352000 0 2800000 3304000 3600000>;
 		rgltr-load-current = <155000 680000 0 50000 30000 2500000>;
 		gpio-no-mux = <0>;
 		pinctrl-names = "cam_default", "cam_suspend";
@@ -358,6 +369,7 @@
 		clock-names = "cam_clk";
 		clock-cntl-level = "nominal";
 		clock-rates = <24000000>;
+		vmrm-resource-ids = <38 38>;
 		status = "ok";
 	};
 
@@ -378,8 +390,8 @@
 		regulator-names = "cam_vio", "cam_vdig", "cam_clk", "cam_vana", "cam_v_custom1",
 			"cam_v_custom2";
 		rgltr-cntrl-support;
-		rgltr-min-voltage = <2960000 1200000 0 2800000 3304000 3600000>;
-		rgltr-max-voltage = <2960000 1352000 0 2800000 3304000 3600000>;
+		rgltr-min-voltage = <1800000 1200000 0 2800000 3304000 3600000>;
+		rgltr-max-voltage = <1800000 1352000 0 2800000 3304000 3600000>;
 		rgltr-load-current = <155000 680000 0 50000 30000 2500000>;
 		gpio-no-mux = <0>;
 		pinctrl-names = "cam_default", "cam_suspend";
@@ -399,6 +411,7 @@
 		clock-names = "cam_clk";
 		clock-cntl-level = "nominal";
 		clock-rates = <24000000>;
+		vmrm-resource-ids = <39 39>;
 		status = "ok";
 	};
 };
@@ -435,8 +448,8 @@
 		regulator-names = "cam_vio", "cam_vdig","cam_clk", "cam_vana",
 			"cam_v_custom1";
 		rgltr-cntrl-support;
-		rgltr-min-voltage = <2960000 1056000 0 2800000 2960000>;
-		rgltr-max-voltage = <2960000 1056000 0 2800000 2960000>;
+		rgltr-min-voltage = <1800000 1056000 0 2800000 1800000>;
+		rgltr-max-voltage = <1800000 1056000 0 2800000 1800000>;
 		rgltr-load-current = <6000 454000 0  77900 29400>;
 		gpio-no-mux = <0>;
 		pinctrl-names = "cam_default", "cam_suspend";
@@ -455,6 +468,7 @@
 		clock-names = "cam_clk";
 		clock-cntl-level = "nominal";
 		clock-rates = <24000000>;
+		vmrm-resource-ids = <40 40>;
 		status = "ok";
 	};
 
@@ -471,8 +485,8 @@
 		regulator-names = "cam_vio", "cam_vdig","cam_clk", "cam_vana",
 			"cam_v_custom1", "cam_vaf";
 		rgltr-cntrl-support;
-		rgltr-min-voltage = <2960000 1104000 0 2800000 2960000 2960000>;
-		rgltr-max-voltage = <2960000 1104000 0 2800000 2960000 2960000>;
+		rgltr-min-voltage = <1800000 1104000 0 2800000 1800000 2960000>;
+		rgltr-max-voltage = <1800000 1104000 0 2800000 1800000 2960000>;
 		rgltr-load-current = <6000 644000 0  77900 82900 103000>;
 		gpio-no-mux = <0>;
 		pinctrl-names = "cam_default", "cam_suspend";
@@ -491,6 +505,7 @@
 		clock-names = "cam_clk";
 		clock-cntl-level = "nominal";
 		clock-rates = <24000000>;
+		vmrm-resource-ids = <41 41>;
 		status = "ok";
 	};
 
@@ -512,8 +527,8 @@
 			"cam_v_custom1";
 		rgltr-cntrl-support;
 		aon-camera-id = <AON_CAM1>;
-		rgltr-min-voltage = <2960000 1056000 0 2800000 2960000>;
-		rgltr-max-voltage = <2960000 1056000 0 2800000 2960000>;
+		rgltr-min-voltage = <1800000 1056000 0 2800000 1800000>;
+		rgltr-max-voltage = <1800000 1056000 0 2800000 1800000>;
 		rgltr-load-current = <6000 454000 0  77900 29400>;
 		gpio-no-mux = <0>;
 		pinctrl-names = "cam_default", "cam_suspend";
@@ -537,6 +552,7 @@
 		clock-names = "cam_clk";
 		clock-cntl-level = "nominal";
 		clock-rates = <24000000>;
+		vmrm-resource-ids = <42 42>;
 		status = "ok";
 	};
 
@@ -561,8 +577,8 @@
 			"cam_v_custom1", "cam_vaf";
 		rgltr-cntrl-support;
 		aon-camera-id = <AON_CAM2>;
-		rgltr-min-voltage = <2960000 1104000 0 2800000 2960000 2960000>;
-		rgltr-max-voltage = <2960000 1104000 0 2800000 2960000 2960000>;
+		rgltr-min-voltage = <1800000 1104000 0 2800000 1800000 2960000>;
+		rgltr-max-voltage = <1800000 1104000 0 2800000 1800000 2960000>;
 		rgltr-load-current = <6000 644000 0  77900 82900 103000>;
 		gpio-no-mux = <0>;
 		pinctrl-names = "cam_default", "cam_suspend";
@@ -586,6 +602,7 @@
 		clock-names = "cam_clk";
 		clock-cntl-level = "nominal";
 		clock-rates = <24000000>;
+		vmrm-resource-ids = <43 43>;
 		status = "ok";
 	};
 };
@@ -624,9 +641,8 @@
 		regulator-names = "cam_vio", "cam_vdig", "cam_clk", "cam_vana",
 			"cam_vaf", "cam_v_custom1";
 		rgltr-cntrl-support;
-		i3c-i2c-target;
-		rgltr-min-voltage = <2960000 1104000 0 1800000 2960000 3304000>;
-		rgltr-max-voltage = <2960000 1104000 0 1800000 2960000 3304000>;
+		rgltr-min-voltage = <1800000 1104000 0 2800000 2960000 1800000>;
+		rgltr-max-voltage = <1800000 1104000 0 2800000 2960000 1800000>;
 		rgltr-load-current = <4000 913000 0 91400 119000 63100>;
 		gpio-no-mux = <0>;
 		pinctrl-names = "cam_default", "cam_suspend";
@@ -645,6 +661,7 @@
 		clock-names = "cam_clk";
 		clock-cntl-level = "nominal";
 		clock-rates = <24000000>;
+		vmrm-resource-ids = <44 44>;
 		status = "ok";
 	};
 
@@ -657,8 +674,8 @@
 		cam_clk-supply = <&cam_cc_titan_top_gdsc>;
 		regulator-names = "cam_vio" ,"cam_vaf", "cam_clk";
 		rgltr-cntrl-support;
-		rgltr-min-voltage = <2960000 2960000 0>;
-		rgltr-max-voltage = <2960000 2960000 0>;
+		rgltr-min-voltage = <1800000 2960000 0>;
+		rgltr-max-voltage = <1800000 2960000 0>;
 		rgltr-load-current = <4000 119000 0>;
 		status = "ok";
 	};
@@ -687,8 +704,8 @@
 			"cam_vaf", "cam_v_custom1";
 		rgltr-cntrl-support;
 		i3c-target;
-		rgltr-min-voltage = <2960000 1104000 0 1800000 2960000 3304000>;
-		rgltr-max-voltage = <2960000 1104000 0 1800000 2960000 3304000>;
+		rgltr-min-voltage = <1800000 1104000 0 2800000 2960000 1800000>;
+		rgltr-max-voltage = <1800000 1104000 0 2800000 2960000 1800000>;
 		rgltr-load-current = <4000 913000 0 91400 119000 63100>;
 		gpio-no-mux = <0>;
 		pinctrl-names = "cam_default", "cam_suspend";
@@ -707,6 +724,7 @@
 		clock-names = "cam_clk";
 		clock-cntl-level = "nominal";
 		clock-rates = <24000000>;
+		vmrm-resource-ids = <45 45>;
 		status = "ok";
 	};
 
@@ -756,6 +774,7 @@
 		clock-names = "cam_clk";
 		clock-cntl-level = "nominal";
 		clock-rates = <24000000>;
+		vmrm-resource-ids = <46 46>;
 		status = "ok";
 	};
 };

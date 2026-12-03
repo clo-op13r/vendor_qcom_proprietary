@@ -5,8 +5,6 @@ Qualcomm Technologies, Inc. Adreno GPU
 Required properties:
 - compatible:		Must be "qcom,kgsl-3d0".
 			May also includes "qcom,adreno-gpu-*" for few targets.
-			Must include "qcom,adreno-gpu-a610" for Bengal target.
-			Must include "qcom,adreno-gpu-a611" for Pitti target.
 			Must include "qcom,adreno-gpu-a619-holi" for Holi target.
 			Must include "qcom,adreno-gpu-a621" for Neo target.
 			Must include "qcom,adreno-gpu-a660-shima" for Shima target.
@@ -18,8 +16,8 @@ Required properties:
 			Must include "qcom,adreno-gpu-gen7-3-0" for Parrot target.
 			Must include "qcom,adreno-gpu-gen7-9-0" for Pineapple target.
 			Must include "qcom,adreno-gpu-gen7-9-1" for Pineapple V2 target.
-			Must include "qcom,adreno-gpu-gen7-11-0" for Cliffs target.
-			Must include "qcom,adreno-gpu-gen8-3-0" for Volcano target.
+			Must include "qcom,adreno-gpu-gen7-17-0" for Kera target.
+			Must include "qcom,adreno-gpu-gen8-6-0" for Tuna target.
 - reg:			Specifies the list of register regions for the device.
 - reg-names:		Resource names used for the register regions specified
 			in reg.
@@ -79,8 +77,14 @@ GDSC Oxili Regulators:
 - regulator-names:		List of regulator name strings sorted in power-on order
 - vddcx-supply:			Phandle for vddcx regulator device node.
 - vdd-supply:			Phandle for vdd regulator device node.
-- vdd-parent-supply:		Phandle for vdd parent regulator device node.
-- vdd-parent-min-corner:	Minimum voltage corner value to set vdd parent supply.
+
+Power Domains:
+- power-domains:		List of PM domain specifiers that reference each power-domain
+				used by the GPU
+- power-domain-names:		List of names that represent each of the specifiers in the
+				'power-domains' property. Includes 'cx', 'gx' and 'gmu_cx'
+				which represent the power-domains for CX GDSC, GX GDSC and
+				GMU CX GDSC respectively.
 
 IOMMU Data:
 - iommu:			Phandle for the KGSL IOMMU device node
@@ -106,6 +110,7 @@ Optional Properties:
 - qcom,gpubw-dev:	   a phandle to a device representing bus bandwidth requirements
 			   (see devdw.txt)
 - qcom,idle-timeout:	   This property represents the time in milliseconds for idle timeout.
+- qcom,no-nap:		   If it exists software clockgating will be disabled at boot time.
 - qcom,chipid:		   If it exists this property is used to replace
 			   the chip identification read from the GPU hardware.
 			   This is used to override faulty hardware readings.
@@ -181,6 +186,8 @@ Optional Properties:
 				1: UBWC 1.0
 				2: UBWC 2.0
 				3: UBWC 3.0
+				4: UBWC 4.0
+				5: UBWC 5.0
 				Based on the ubwc mode, program the appropriate bit into
 				certain protected registers and also pass to the user as
 				a property.
@@ -388,8 +395,6 @@ Example of A330 GPU in MSM8916:
 
 		/* GDSC oxili regulators */
 		vdd-supply = <&gdsc_oxili_gx>;
-		vdd-parent-supply = <&VDD_GFX_LEVEL>;
-		vdd-parent-min-corner = <RPM_SMD_REGULATOR_LEVEL_RETENTION>;
 
 		nvmem-cells = <&gpu_speed_bin>, <&gpu_gaming_bin>, <&gpu_model_bin>;
 		nvmem-cell-names = "speed_bin", "gaming_bin","gpu_model";

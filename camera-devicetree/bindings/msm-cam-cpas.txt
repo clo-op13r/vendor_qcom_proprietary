@@ -97,6 +97,11 @@ First Level Node - CAM CPAS device
   Value type: <u64>
   Definition: Min camnoc axi bw for the given target.
 
+- cam-max-rt-axi-bw
+  Usage: optional
+  Value type: <u64>
+  Definition: Max RT axi bw allowed to be voted for the given target.
+
 - regulator-names
   Usage: required
   Value type: <string>
@@ -144,6 +149,12 @@ First Level Node - CAM CPAS device
   Value type: <empty>
   Definition: Bool property specifying whether to control camnoc axi
               clock from cpas driver.
+
+- cam-crmb-clk
+  Usage: required
+  Value type: <empty>
+  Definition: Flag indicating whether the src clk in this node is
+              a crmb clk or not
 
 - camnoc-bus-width
   Usage: required if control-camnoc-axi-clk is enabled
@@ -302,6 +313,27 @@ First Level Node - CAM CPAS device
               (if any of these clocks are shared), so the associated
               properties for those need to be included for this
               property to work.
+
+- vmrm-resource-ids
+  Usage: optional
+  Value type: <u32>
+  Definition: should specify vmrm resource id list order is mem label,
+  mem tag, irq1 label, irq2 label.
+
+- cam-version
+  Usage: optional
+  Value type: <u32>
+  Definition: should specify camera version.
+
+- cpas-version
+  Usage: optional
+  Value type: <u32>
+  Definition: should specify cpas version.
+
+- camera-capability
+  Usage: optional
+  Value type: <u32>
+  Definition: should specify camera capability.
 
 ===================================================================
 Third Level Node - CAMNOC Level nodes
@@ -488,6 +520,7 @@ Example:
 		clock-cntl-level = "turbo";
 		qcom,cam-cx-ipeak = <&cx_ipeak_lm 8>;
 		control-camnoc-axi-clk;
+		cam-crmb-clk;
 		camnoc-bus-width = <32>;
 		camnoc-axi-clk-bw-margin-perc = <10>;
 		qcom,msm-bus,name = "cam_ahb";
@@ -526,6 +559,10 @@ Example:
 		rt-wr-lowstress-indicator-threshold = <0>;
 		rt-wr-bw-ratio-scale-factor = <1>;
 		enable-cam-drv;
+		vmrm-resource-ids = <10 10 10>;
+		cam-version = <0x80800>;
+		cpas-version = <0x10000000>;
+		camera-capability = <0x9fffedeb 0x8>;
 		camera-bus-nodes {
 			level3-nodes {
 				level-index = <3>;

@@ -1,3 +1,8 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
+ */
+
 &soc {
 	msm_mmrm: qcom,mmrm {
 		compatible = "qcom,msm-mmrm", "qcom,kalama-mmrm";
@@ -7,12 +12,12 @@
 		mmrm-peak-threshold = <10000>;
 
 		/* MM Rail info */
-		mm-rail-corners = "lowsvs", "svs", "svsl1", "nom", "turbo";
-		mm-rail-fact-volt = <37484 41157 44827 47710 52429>;
+		mm-rail-corners = "lowsvs", "svs", "svsl1", "nom", "noml1", "turbo";
+		mm-rail-fact-volt = <37484 41157 44827 47710 52429 52429>;
 
 		/* Scaling factors */
-		scaling-fact-dyn = <39951 48654 58347 66676 81756>;
-		scaling-fact-leak = <39951 671796 784171 884467 1082937>;
+		scaling-fact-dyn = <39951 48654 58347 66676 81756 81756>;
+		scaling-fact-leak = <39951 671796 784171 884467 1082937 1082937>;
 
 		/* Client info */
 		mmrm-client-info =

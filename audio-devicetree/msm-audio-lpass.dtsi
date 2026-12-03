@@ -1,3 +1,8 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ */
+
 &soc {
 	stub_codec: qcom,msm-stub-codec {
 		compatible = "qcom,msm-stub-codec";
@@ -8,7 +13,7 @@
 	};
 
 	adsp_loader: qcom,msm-adsp-loader {
-		status = "ok";
+		status = "disabled";
 		compatible = "qcom,adsp-loader";
 		qcom,rproc-handle = <&adsp_pas>;
 		qcom,adsp-state = <0>;

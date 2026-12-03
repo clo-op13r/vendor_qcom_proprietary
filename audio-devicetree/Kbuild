@@ -1,123 +1,69 @@
-ifeq ($(CONFIG_ARCH_KALAMA), y)
-dtbo-y += kalama-audio.dtbo \
-                 kalama-audio-cdp.dtbo \
-                 kalama-audio-cdp-nfc.dtbo \
-                 kalama-audio-wsa883x-cdp.dtbo \
-                 kalama-audio-mtp.dtbo \
-                 kalama-audio-mtp-nfc.dtbo \
-                 kalama-audio-qrd.dtbo \
-                 kalama-audio-atp.dtbo \
-                 kalama-audio-rcm.dtbo \
-                 kalama-audio-rumi.dtbo \
-                 kalama-audio-hdk.dtbo \
-                 kalama-sg-audio-hhg.dtbo
-endif
-
 ifeq ($(CONFIG_ARCH_PINEAPPLE), y)
-dtbo-y += pineapple-audio.dtbo
-#                 pineapple-audio-cdp.dtbo \
-#                 pineapple-audio-wsa883x-cdp.dtbo \
-#                 pineapple-audio-cdp-nfc.dtbo \
-#                 pineapple-audio-mtp.dtbo \
-#                 pineapple-audio-mtp-nfc.dtbo \
-#                 pineapple-audio-qrd.dtbo \
-#                 pineapple-audio-atp.dtbo \
-#                 pineapple-audio-rumi.dtbo \
-#                 pineapple-audio-rcm.dtbo \
-#                 pineapple-audio-qrd-sku2.dtbo
-#                 pineapplep-audio-hdk.dtbo \
-#                 pineapplep-audio-aim500.dtbo \
-#                 cliffs-audio-mtp.dtbo \
-#                 cliffs7-audio-mtp.dtbo \
-#                 cliffs-audio-qrd.dtbo \
-#                 cliffs7-audio-qrd.dtbo \
-#                 cliffs-audio-cdp.dtbo \
-#                 cliffs7-audio-cdp.dtbo \
-#                 cliffs-audio-rcm.dtbo \
-#                 cliffs7-audio-rcm.dtbo \
-#                 cliffs-audio-mtp-wcd9395.dtbo \
-#                 cliffs7-audio-mtp-wcd9395.dtbo \
-#                 cliffs-audio-atp.dtbo \
-#                 cliffs7-audio-atp.dtbo
-#OPLUS_DTS_OVERLAY start
+dtbo-y += pineapple-audio.dtbo \
+                 pineapple-audio-cdp.dtbo \
+                 pineapple-audio-wsa883x-cdp.dtbo \
+                 pineapple-audio-cdp-nfc.dtbo \
+                 pineapple-audio-mtp.dtbo \
+                 pineapple-audio-mtp-nfc.dtbo \
+                 pineapple-audio-qrd.dtbo \
+                 pineapple-audio-atp.dtbo \
+                 pineapple-audio-rumi.dtbo \
+                 pineapple-audio-rcm.dtbo \
+                 pineapple-audio-qrd-sku2.dtbo \
+                 pineapplep-audio-hdk.dtbo
 dtbo-y += oplus/waffle-22825-audio-pineapple-overlay.dtbo
-dtbo-$(CONFIG_ARCH_CLIFFS) += oplus/audi-23803-audio-cliffs-overlay.dtbo
 dtbo-y += oplus/corvette-23814-audio-pineapple-overlay.dtbo
 dtbo-y += oplus/caihong-23926-audio-pineapple-overlay.dtbo
-dtbo-$(CONFIG_ARCH_CLIFFS) += oplus/avalon-24211-audio-cliffs-overlay.dtbo
 dtbo-y += oplus/giulia-23851-audio-pineapple-overlay.dtbo
-dtbo-$(CONFIG_ARCH_CLIFFS) += oplus/lexus-24881-audio-cliffs-overlay.dtbo
-#OPLUS_DTS_OVERLAY end
 endif
 
-ifeq ($(CONFIG_ARCH_VOLCANO), y)
-dtbo-$(CONFIG_ARCH_VOLCANO) += volcano-audio.dtbo \
-		volcano-audio-cdp.dtbo \
-		volcano-audio-mtp.dtbo \
-		volcano-audio-qrd.dtbo \
-		volcano-audio-atp.dtbo \
-		volcano-audio-mtp-wcd9395.dtbo \
-		volcano-audio-cdp-wcd9395.dtbo \
-		volcano6i-audio-idp-wcd9395-ganges.dtbo \
-		volcano6i-audio-idp-wcd9395-brahma.dtbo \
-		volcano6i-audio-mtp-wcd9395-ganges.dtbo \
-		volcano6i-audio-mtp-ganges.dtbo \
-		volcano6i-audio-mtp-wcd9395-ganges-hac2019.dtbo \
-		volcano6i-audio-mtp-wcd9395-brahma.dtbo \
-		volcano6i-audio-mtp-brahma.dtbo \
-		volcano6i-audio-mtp-wcd9395-moselle.dtbo \
-		volcano6i-audio-mtp-moselle-wingmate.dtbo \
-		volcano6i-audio-qrd-moselle.dtbo
-#OPLUS_DTS_OVERLAY start
-dtbo-$(CONFIG_ARCH_VOLCANO) += oplus/prado-25811-audio-volcano-overlay.dtbo
-#OPLUS_DTS_OVERLAY end
+ifeq ($(CONFIG_ARCH_SUN), y)
+dtbo-y += sun-audio.dtbo \
+                sun-audio-cdp.dtbo \
+                sun-audio-cdp-nfc.dtbo \
+                sun-audio-rumi.dtbo \
+                sun-audio-mtp.dtbo \
+                sun-audio-mtp-3.5mm.dtbo \
+                sun-audio-mtp-nfc.dtbo \
+                sun-audio-mtp-qmp.dtbo \
+                sun-audio-qrd.dtbo \
+                sun-audio-hdk.dtbo \
+                sun-audio-qrd-sku2.dtbo \
+                sun-audio-atp.dtbo \
+                sun-audio-rcm.dtbo \
+                sun-audio-hamilton-rcm.dtbo \
+                sun-audio-hamilton-cdp.dtbo \
+                sun-audio-hamilton-mtp-v2.dtbo \
+                sun-audio-hamilton-mtp.dtbo \
+                sun-audio-hamilton-mtp-3.5mm.dtbo \
+                sun-audio-iot-vc.dtbo \
+                tuna-audio-atp.dtbo \
+                tuna-audio.dtbo \
+                tuna-audio-cdp.dtbo \
+                tuna-audio-hamilton-mtp.dtbo \
+                tuna-audio-hamilton-rcm.dtbo \
+                tuna-audio-mtp.dtbo \
+                tuna7-audio-mtp.dtbo \
+                tuna-audio-mtp-qmp1000.dtbo \
+                tuna-audio-qrd.dtbo \
+                tuna-audio-rcm.dtbo
 endif
 
-ifeq ($(CONFIG_ARCH_PITTI), y)
-dtbo-y += pitti-audio.dtbo \
-                 pitti-audio-idp.dtbo \
-                 pitti-audio-qrd.dtbo \
-                 pitti-audio-atp.dtbo
-endif
 
-ifeq ($(CONFIG_ARCH_SA8155), y)
-dtbo-y +=  sa8155-audio.dtbo
-endif
-
-ifeq ($(CONFIG_ARCH_SA6155), y)
-dtbo-y +=  sa6155-audio.dtbo
-endif
-
-ifeq ($(CONFIG_ARCH_MONACO_AUTO), y)
-ifneq ($(CONFIG_ARCH_QTI_VM), y)
-dtbo-y +=  monaco-audio.dtbo
-endif
-endif
-
-ifeq ($(CONFIG_QTI_QUIN_GVM), y)
-dtbo-y +=  direwolf-vm-la-audio.dtbo
-dtbo-y +=  direwolf-vm-lv-audio.dtbo
-dtbo-y +=  lemans-vm-lv-audio.dtbo
-dtbo-y +=  lemans-vm-la-audio.dtbo
-dtbo-y +=  monaco-vm-la-audio.dtbo
-dtbo-y +=  monaco-vm-lv-audio.dtbo
-dtbo-y +=  sa8155-vm-audio.dtbo
-dtbo-y +=  sa6155-vm-audio.dtbo
-dtbo-y +=  sa8195-vm-audio.dtbo
-endif
-
-ifeq ($(CONFIG_ARCH_KHAJE), y)
-dtbo-y += khaje-audio.dtbo \
-		khaje-audio-idp.dtbo \
-		khaje-nowcd.dtbo
-endif
-
-ifeq ($(CONFIG_ARCH_BLAIR), y)
-dtbo-y += blair-audio.dtbo \
-		blair-audio-mtp.dtbo \
-		blair-audio-mtp-usbc.dtbo \
-		blair-audio-qrd.dtbo \
-		blair-audio-cdp.dtbo
+ifeq ($(CONFIG_ARCH_KERA), y)
+dtbo-y += kera-audio.dtbo \
+                kera-audio-atp.dtbo \
+                kera-audio-cdp.dtbo \
+                kera-iot-audio-cdp.dtbo \
+                kera-audio-mtp.dtbo \
+                kera-audio-mtp-qmp1000.dtbo \
+                kera-audio-qrd.dtbo \
+                kera-audio-rcm.dtbo \
+                kera-audio-rcm-orne.dtbo \
+                kera-audio-idp.dtbo \
+                kera-audio-mtp-wcn7750.dtbo \
+                kera-audio-evk-lt9611uxd-dmic.dtbo \
+                kera-audio-evk-wcd9378-dmic.dtbo
 endif
 
  always-y    := $(dtb-y) $(dtbo-y)

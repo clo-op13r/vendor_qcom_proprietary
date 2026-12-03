@@ -1,3 +1,8 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ */
+
 &soc {
 	led_flash_rear: qcom,camera-flash0 {
 		cell-index = <0>;

@@ -1,3 +1,8 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ */
+
 &cam_cci0 {
 /delete-node/ qcom,cam-sensor0;
 /delete-node/ qcom,cam-sensor1;

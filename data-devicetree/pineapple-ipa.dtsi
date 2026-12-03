@@ -1,3 +1,8 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) 2023-2024 Qualcomm Innovation Center, Inc. All rights reserved.
+ */
+
 #include "ipa.dtsi"
 
 &ipa_hw {
@@ -8,6 +13,12 @@
                 <&mc_virt MASTER_LLCC &mc_virt SLAVE_EBI1>,
                 <&gem_noc MASTER_APPSS_PROC &cnoc_main SLAVE_IPA_CFG>;
         interconnect-names = "ipa_to_llcc", "llcc_to_ebi1", "appss_to_ipa";
+
+        /* ipa and gsi interrupts */
+        interrupts =
+                <0 654 IRQ_TYPE_LEVEL_HIGH>,
+                <0 432 IRQ_TYPE_LEVEL_HIGH>;
+
         /* No vote */
         qcom,no-vote =
                 <0 0 0 0 0 0>;

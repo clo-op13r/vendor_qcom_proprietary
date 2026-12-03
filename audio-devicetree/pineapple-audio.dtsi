@@ -1,3 +1,8 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ */
+
 #include <bindings/qcom,audio-ext-clk.h>
 #include <bindings/qcom,gpr.h>
 #include "msm-audio-lpass.dtsi"
@@ -40,7 +45,6 @@
 
 		audio_prm: q6prm {
 			compatible = "qcom,audio_prm";
-			qcom,sleep-api-supported = <1>;
 			reg = <GPR_SVC_ASM>;
 		};
 	};

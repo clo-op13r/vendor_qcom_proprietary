@@ -1,3 +1,8 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ */
+
 /* ACD Control register values */
 #define ACD_LEVEL_TURBO_L1    0x882f5ffd
 #define ACD_LEVEL_TURBO       0x882f5ffd
@@ -113,7 +118,7 @@
 				qcom,level = <RPMH_REGULATOR_LEVEL_SVS_L0>;
 
 				qcom,bus-freq = <6>;
-				qcom,bus-min = <3>;
+				qcom,bus-min = <4>;
 				qcom,bus-max = <7>;
 
 				qcom,acd-level = <ACD_LEVEL_SVS_L0>;
@@ -126,7 +131,7 @@
 				qcom,level = <RPMH_REGULATOR_LEVEL_SVS>;
 
 				qcom,bus-freq = <5>;
-				qcom,bus-min = <2>;
+				qcom,bus-min = <4>;
 				qcom,bus-max = <7>;
 
 				qcom,acd-level = <ACD_LEVEL_SVS>;
@@ -139,8 +144,8 @@
 				qcom,level = <RPMH_REGULATOR_LEVEL_LOW_SVS_L1>;
 
 				qcom,bus-freq = <5>;
-				qcom,bus-min = <1>;
-				qcom,bus-max = <5>;
+				qcom,bus-min = <3>;
+				qcom,bus-max = <7>;
 
 				qcom,acd-level = <ACD_LEVEL_LOW_SVS_L1>;
 			};
@@ -152,8 +157,8 @@
 				qcom,level = <RPMH_REGULATOR_LEVEL_LOW_SVS>;
 
 				qcom,bus-freq = <5>;
-				qcom,bus-min = <1>;
-				qcom,bus-max = <5>;
+				qcom,bus-min = <3>;
+				qcom,bus-max = <7>;
 
 				qcom,acd-level = <ACD_LEVEL_LOW_SVS>;
 			};
@@ -165,8 +170,8 @@
 				qcom,level = <RPMH_REGULATOR_LEVEL_LOW_SVS_D0>;
 
 				qcom,bus-freq = <3>;
-				qcom,bus-min = <1>;
-				qcom,bus-max = <3>;
+				qcom,bus-min = <2>;
+				qcom,bus-max = <5>;
 
 				qcom,acd-level = <ACD_LEVEL_LOW_SVS_D0>;
 			};
@@ -179,7 +184,7 @@
 
 				qcom,bus-freq = <1>;
 				qcom,bus-min = <1>;
-				qcom,bus-max = <3>;
+				qcom,bus-max = <4>;
 			};
 
 			/* Low_SVS_D2 */
@@ -190,7 +195,7 @@
 
 				qcom,bus-freq = <1>;
 				qcom,bus-min = <1>;
-				qcom,bus-max = <1>;
+				qcom,bus-max = <3>;
 			};
 		};
 
@@ -351,7 +356,7 @@
 
 				qcom,bus-freq = <1>;
 				qcom,bus-min = <1>;
-				qcom,bus-max = <1>;
+				qcom,bus-max = <3>;
 			};
 		};
 
@@ -527,7 +532,7 @@
 
 				qcom,bus-freq = <1>;
 				qcom,bus-min = <1>;
-				qcom,bus-max = <1>;
+				qcom,bus-max = <3>;
 			};
 		};
 
@@ -675,7 +680,7 @@
 
 				qcom,bus-freq = <1>;
 				qcom,bus-min = <1>;
-				qcom,bus-max = <1>;
+				qcom,bus-max = <3>;
 			};
 		};
 	};

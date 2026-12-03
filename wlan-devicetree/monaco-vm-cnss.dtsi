@@ -1,3 +1,9 @@
+// SPDX-License-Identifier: BSD-3-Clause
+
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
 #include <dt-bindings/interconnect/qcom,monaco_auto.h>
 
 &tlmm {
@@ -27,6 +33,16 @@
 				bias-pull-down;
 			};
 		};
+	};
+};
+
+&reserved_memory {
+	cnss_wlan_mem: cnss_wlan_region {
+		compatible = "shared-dma-pool";
+		alloc-ranges = <0x0 0x00000000 0x0 0xffffffff>;
+		reusable;
+		alignment = <0x0 0x400000>;
+		size = <0x0 0x2000000>;
 	};
 };
 
@@ -66,6 +82,7 @@
 		chip_cfg@1 {
 			supported-ids = <0x1103>;
 			wlan_vregs;
+			qcom,sleep-clk-support;
 			qcom,wlan-ramdump-dynamic = <0x420000>;
 			qcom,no-bwscale;
 		};
@@ -74,22 +91,26 @@
 };
 
 &pcie0_rp {
-	#address-cells = <5>;
-	#size-cells = <0>;
-	cnss_pci: cnss_pci {
+	cnss_pci0: cnss_pci0 {
 		reg = <0 0 0 0 0>;
-		qcom,iommu-group = <&cnss_pci_iommu_group>;
+		qcom,iommu-group = <&cnss_pci_iommu_group0>;
+		memory-region = <&cnss_wlan_mem &cnss_pci0_iommu_region_partition>;
 
 		#address-cells = <1>;
 		#size-cells = <1>;
 
-		cnss_pci_iommu_group: cnss_pci_iommu_group {
-		qcom,iommu-dma-addr-pool = <0xa0000000 0x10000000>;
-		qcom,iommu-dma = "fastmap";
-		qcom,iommu-pagetable = "coherent";
-		qcom,iommu-faults = "stall-disable", "HUPCF", "no-CFRE",
-			 "non-fatal";
+		cnss_pci0_iommu_region_partition: cnss_pci0_iommu_region_partition {
+			iommu-addresses = <&cnss_pci0 0x0 0x0 0x0 0x0 0xA0000000>,
+					  <&cnss_pci0 0x0 0x0 0xB0000000 0x0 0x50000000>;
+		};
+
+		cnss_pci_iommu_group0: cnss_pci_iommu_group0 {
+			qcom,iommu-msi-size = <0x1000>;
+			qcom,iommu-geometry = <0xa0000000 0x10010000>;
+			qcom,iommu-dma = "fastmap";
+			qcom,iommu-pagetable = "coherent";
+			qcom,iommu-faults = "stall-disable", "HUPCF", "no-CFRE",
+					    "non-fatal";
 		};
 	};
 };
-

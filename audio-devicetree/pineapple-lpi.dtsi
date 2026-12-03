@@ -1,3 +1,8 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ */
+
 &lpi_tlmm {
 	quat_mi2s_sck {
 		quat_mi2s_sck_sleep: quat_mi2s_sck_sleep {
