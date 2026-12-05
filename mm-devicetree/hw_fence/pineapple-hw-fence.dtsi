@@ -1,7 +1,7 @@
 &soc {
 	msm_hw_fence: qcom,hw-fence {
 		compatible = "qcom,msm-hw-fence";
-		status = "ok";
+		status = "disabled";
 
 		qcom,hw-fence-table-entries = <8192>;
 		qcom,hw-fence-queue-entries = <800>;
